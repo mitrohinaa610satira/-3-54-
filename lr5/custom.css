@@ -1,0 +1,362 @@
+/* ЛР3. Тренды дизайна — стилистика Spotify поверх Bootstrap
+   Митрохина Анастасия, гр. ИБМ3-54Б */
+
+:root {
+  --accent: #1db954;
+  --accent-hover: #1ed760;
+  --bg: #121212;
+  --surface: #181818;
+  --surface-hover: #232323;
+  --text-muted: #b3b3b3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 10%, #1a1a1a 0%, transparent 45%),
+    radial-gradient(circle at 90% 90%, var(--accent) 0%, transparent 30%);
+  background-attachment: fixed;
+  color: #ffffff;
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 28px;
+}
+
+.app-header .logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.app-header h1 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 28px 60px;
+}
+
+.page-lead {
+  color: var(--text-muted);
+  max-width: 640px;
+  margin-bottom: 20px;
+}
+
+/* Строка поиска */
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 12px 20px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.empty-state {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* Плавное появление страницы при переходе */
+.fade-in {
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Карточки трендов */
+.card {
+  background-color: var(--surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  color: #ffffff;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  background-color: var(--surface-hover) !important;
+  transform: translateY(-4px);
+}
+
+.card-title {
+  font-weight: 700;
+}
+
+.card-text {
+  color: var(--text-muted);
+}
+
+.card-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img-top {
+  height: 170px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.06);
+}
+
+/* Круглая кнопка Play поверх обложки — появляется при наведении, как в Spotify */
+.play-overlay {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0d0d0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.15s ease;
+}
+
+.card:hover .play-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.play-overlay:hover {
+  background: var(--accent-hover);
+}
+
+.play-overlay-lg {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  font-size: 1.5rem;
+  right: 20px;
+  bottom: 20px;
+  opacity: 1;
+  transform: none;
+}
+
+/* Кнопки */
+.btn-primary {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #0d0d0d !important;
+  font-weight: 700 !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+
+/* Страница продукта */
+.product-hero .card-img-wrap {
+  border-radius: 16px;
+}
+
+.product-hero img {
+  width: 100%;
+  border-radius: 16px;
+  max-height: 340px;
+  object-fit: cover;
+  display: block;
+}
+
+.product-meta {
+  color: var(--accent) !important;
+  font-weight: 600;
+  margin-top: -8px;
+}
+
+/* Список треков */
+.tracklist {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.15s ease;
+}
+
+.track-row:hover {
+  background: var(--surface);
+}
+
+.track-number {
+  color: var(--text-muted);
+  width: 20px;
+}
+
+.track-name {
+  flex-grow: 1;
+  font-weight: 500;
+}
+
+.track-duration {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.product-hero h2 {
+  font-weight: 800;
+  margin-top: 18px;
+}
+
+.product-hero p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+#back-button {
+  margin-bottom: 20px;
+}
+
+/* Подпись внизу страницы + ссылка на GitHub (как в ЛР1-2) */
+.app-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.app-footer span {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.app-footer a {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: var(--surface);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-footer a:hover {
+  background: var(--accent);
+  color: #0d0d0d;
+}
+
+/* ЛР5: панель поиска с кнопкой, описание в карточке, форма */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.toolbar .search-input {
+  flex: 1 1 260px;
+  margin-bottom: 0;
+}
+
+.card-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.form-card {
+  max-width: 640px;
+  margin-top: 20px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.form-card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.form-card .form-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-card .form-control {
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.form-card .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: none;
+  background: #121212;
+  color: #ffffff;
+}
+
+.product-hero .btn {
+  margin-top: 8px;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "mix-station-frontend",
+  "version": "1.0.0",
+  "description": "ЛР5. Фронтенд Mix Station: XHR-запросы к API, фильтрация, страница добавления/редактирования. Митрохина Анастасия, гр. ИБМ3-54Б",
+  "main": "main.js",
+  "author": "Митрохина Анастасия Александровна",
+  "license": "ISC",
+  "dependencies": {
+    "bootstrap": "^5.3.3"
+  }
+}
