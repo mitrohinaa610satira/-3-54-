@@ -1,0 +1,19 @@
+{
+  "name": "mix-station-frontend",
+  "version": "1.0.0",
+  "description": "ЛР6. Фронтенд Mix Station: fetch, промисы, async/await, сборка через Vite. Митрохина Анастасия, гр. ИБМ3-54Б",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "Митрохина Анастасия Александровна",
+  "license": "ISC",
+  "dependencies": {
+    "bootstrap": "^5.3.3"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}
